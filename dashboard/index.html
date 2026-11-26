@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by fitted launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="tagline">Every protocol that records no token yet, ranked by what its launch would be worth — fitted on the snapshot's own traded tokens, never on names.</p>
+      <p class="asof" id="asof"></p>
+    </div>
+    <div class="integrity" id="integrity"></div>
+  </div>
+</header>
+
+<main>
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="board-head">
+    <h2>The board</h2>
+    <p class="hint">Ranked by implied launch value. Click any row for its model breakdown and farm plan. Implied value is this entry's own claim, fitted as the methodology below describes — not a prediction that a token will be issued.</p>
+  </section>
+
+  <section class="controls" id="controls">
+    <label>Search <input type="search" id="q" placeholder="name or slug"></label>
+    <label>Category <select id="cat"></select></label>
+    <label>Chain <select id="chain"></select></label>
+    <label>Verdict <select id="verdict">
+      <option value="">All verdicts</option><option>FARM</option><option>THIN</option><option>SKIP</option>
+    </select></label>
+    <label class="check"><input type="checkbox" id="watch"> Watchlist only</label>
+    <label>Sort <select id="sort">
+      <option value="rank">Implied value</option><option value="tvl">TVL</option>
+      <option value="growth">7d growth</option><option value="age">Age</option>
+      <option value="odds">Launch odds</option><option value="expected">Expected value</option>
+    </select></label>
+    <span class="shown" id="shown"></span>
+  </section>
+
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Implied value</th><th class="num">Middle band</th>
+        <th class="num">Odds</th><th class="num">Expected</th><th>Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section class="method" id="method"></section>
+
+  <section class="live" id="live"></section>
+</main>
+
+<footer>
+  <p>Data: one sealed DefiLlama snapshot, read exactly as handed in. “Records no token” is what the snapshot's record says — a protocol may still have a token its record does not carry. Farm plans are research notes, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
